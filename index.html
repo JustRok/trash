@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-us">
   <head>
-    <base href="https://cdn.jsdelivr.net/gh/web-ports/countryballsdictator@main/">
+    <base href="https://cdn.jsdelivr.net/gh/web-ports/countryballsdictator@latest/">
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity Web Player | DictatorsNoPeaceCountryballs</title>
@@ -42,7 +42,7 @@
         loadedBytes += value.length;
         chunks.push(value);
         let mbDone = (loadedBytes / (1024 * 1024)).toFixed(2);
-        let mbTotal = '120.36';
+        let mbTotal = '26.31';
         loadingText.textContent = `LOADING... ${mbDone} MB / ${mbTotal} MB`;
       }
       let fullBuffer = new Uint8Array(received);
@@ -101,7 +101,7 @@
       var config = {
         arguments: [],
         dataUrl: dataUrl,
-        frameworkUrl: buildUrl + "/countryballs.framework.js.br",
+        frameworkUrl: buildUrl + "/countryballs.framework.js",
         codeUrl: buildUrl + "/countryballs.wasm.br",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "AarJeeBee",
@@ -141,6 +141,7 @@
           progressBarFull.style.width = 100 * progress + "%";
         }).then((unityInstance) => {
           loadingBar.style.display = "none";
+          loadingText.remove();
         }).catch((message) => {
           alert(message);
         });
